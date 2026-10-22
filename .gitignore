@@ -10,3 +10,8 @@ server-volume/world*/
 
 # Records locaux
 *.mp4
+
+world/
+world*/
+.*/
+!.github/
