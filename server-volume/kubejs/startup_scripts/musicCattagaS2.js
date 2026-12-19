@@ -269,23 +269,6 @@ StartupEvents.registry('item', e => {
             .texture(`kubejs:item/music_disc_pp2_drill`) // put textures file to 
             .tag("music_discs") // To be played
 			// add desc in en_us.json 
-			
-			
-								
-	e.create(`music_disc_lena-kazu`, "music_disc")
-            .song(`kubejs:music.lena-kazu`, 58) // Song Call -- Duration in sec
-            .displayName('Lenacadabra - tentative, amour et kevin') // Name of Item
-            .texture(`kubejs:item/music_disc_pp2_drill`) // put textures file to 
-            .tag("music_discs") // To be played
-			// add desc in en_us.jso
-			
-								
-	e.create(`music_disc_lena-bonanniversaire`, "music_disc")
-            .song(`kubejs:music.lena-bonanniversaire`, 129) // Song Call -- Duration in sec
-            .displayName('Lenacadabra - Bon anniversaire') // Name of Item
-            .texture(`kubejs:item/music_disc_pp2`) // put textures file to 
-            .tag("music_discs") // To be played
-			// add desc in en_us.jso
 
   
  });

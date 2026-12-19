@@ -408,16 +408,6 @@
         "stream": true
       }
     ]
-  }
-  ,
-  "music.hymne_urss": {
-    "subtitle": "music.hymne_urss",
-    "sounds": [
-      {
-        "name": "kubejs:hymne_urss",
-        "stream": true
-      }
-    ]
   },
   "music.hhou_song_jimauve": {
     "subtitle": "music.hhou_song_jimauve",
@@ -471,26 +461,6 @@
     "sounds": [
       {
         "name": "kubejs:bricolesbo-aaaa",
-        "stream": true
-      }
-    ]
-  },
-  
-   "music.lena-bonanniversaire": {
-    "subtitle": "music.lena-bonanniversaire",
-    "sounds": [
-      {
-        "name": "kubejs:lena-bonanniversaire",
-        "stream": true
-      }
-    ]
-  },
-  
-   "music.lena-kazu": {
-    "subtitle": "music.lena-kazu",
-    "sounds": [
-      {
-        "name": "kubejs:lena-kazu",
         "stream": true
       }
     ]

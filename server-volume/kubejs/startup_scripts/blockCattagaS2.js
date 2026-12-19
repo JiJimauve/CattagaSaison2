@@ -1,6 +1,6 @@
 
 
-console.info('Blocks PP2 : V1.0.0')
+console.info('Blocks Cattaga S2 : V1.0.0')
 // Creating Blocks
 StartupEvents.registry('block', event => {
 	
@@ -329,19 +329,8 @@ StartupEvents.registry('block', event => {
   .noDrops()
   .noValidSpawns(true)
   ; 
-    
-  // staff Button
-  event.create('staff_button', 'button')
-	  .displayName('Bouton bien étrange')
-	  .unbreakable()
-	  .noDrops()
-	  .textureAll('kubejs:block/staff_texture');
+  
+  
 
-  // helper Button
-  event.create('helper_button', 'button')
-	  .displayName('Bouton bien étrange')
-	  .unbreakable()
-	  .noDrops()
-	  .textureAll('kubejs:block/helper_texture');
-
+  
 })

@@ -11,6 +11,13 @@ If Count value drop to 0 all player that die will be reborn in another dimension
 
 */
 
+console.info(`ServerScript : CheatDeath is now UP `)
+console.info(`CD : Indicator bloc ${indicatorBloc_X} ${indicatorBloc_Y} ${indicatorBloc_Z}`)
+console.info(`CD : Save bloc  ${saveBloc_X} ${saveBloc_Y} ${saveBloc_Z}  `)
+console.info(`CD : Count Value : ${count}  `)
+
+
+
 let count = undefined;
 
 let reviveCost = 53;
@@ -21,47 +28,40 @@ let higherStep = 1000;
 
 let spawnInZeroDim = false;
 
-// After leaving the Purgatory, the player will be "relived" there
 let spawnBase_dimension = 'minecraft:overworld' ;
 let spawnBaseX = 0;
-let spawnBaseY = 80;
+let spawnBaseY = -55;
 let spawnBaseZ = 0;
 let spawnBaseAngle = 80;
 
-// After dying and the counter is <= revivedCost, the player will be "relived" there
-let spawnZero_dimension = 'minecraft:overworld' ;
-let spawnZeroX = 0;
-let spawnZeroY = 70;
-let spawnZeroZ = 0;
+
+let spawnZero_dimension = 'immersive_portals:alternate3' ;
+let spawnZeroX = -3486;
+let spawnZeroY = 31;
+let spawnZeroZ = -140;
 let spawnZeroAngle = 180;
 
-// Indicates that the players will go in the Purgatory
-let indicatorBloc_X = 0;
-let indicatorBloc_Y = 65;
-let indicatorBloc_Z = -2;
 
-// HACK - this is a command block containing one int, which is the counter value
-let saveBloc_X = 1;
-let saveBloc_Y = 64;
-let saveBloc_Z = -2;
+let indicatorBloc_X = -3471;
+let indicatorBloc_Y = 0;
+let indicatorBloc_Z = -146;
 
-// Not a player - will be respawned differently
-let xen_dimension = 'minecraft:overworld' ;
-let xenX = 0;
-let xenY = 60;
-let xenZ = 0;
+let saveBloc_X = -3471;
+let saveBloc_Y = 1;
+let saveBloc_Z = -146;
+
+
+let xen_dimension = 'minecraft:the_nether' ;
+let xenX = -1176;
+let xenY = 53;
+let xenZ = -75;
 let xenAngle = 180;
 
-
-console.info(`ServerScript : CheatDeath is now UP `)
-console.info(`CD : Indicator bloc ${indicatorBloc_X} ${indicatorBloc_Y} ${indicatorBloc_Z}`)
-console.info(`CD : Save bloc  ${saveBloc_X} ${saveBloc_Y} ${saveBloc_Z}  `)
-console.info(`CD : Count Value : ${count}  `)
 
 // rotation = 0 -> 15
 // Only manage good 0 4 8 12 
 function displayCount(server) {
-/*	// Welcome room
+	// Welcome room
 	displayCountDetailed(server, 'minecraft:overworld' , -3419, 76,-162, 4);
 
 
@@ -72,7 +72,7 @@ function displayCount(server) {
 	// motor room
 	displayCountDetailed(server, 'minecraft:overworld' , -3377, -49, -169, 0);
 
-	displayCountDetailed(server, 'minecraft:overworld' , -3372, -49, -156, 8);*/
+	displayCountDetailed(server, 'minecraft:overworld' , -3372, -49, -156, 8);
 	
 /*
 	displayCountDetailed(server, 12 , -57 , 3 , 4);
@@ -84,7 +84,7 @@ function displayCount(server) {
 	
 	
 }
-/*
+
 function displayCountDetailed(server, dimensionName, x , y , z, rotation) {
 		
 	// Convertir en string
@@ -195,7 +195,6 @@ function displayCountDetailed(server, dimensionName, x , y , z, rotation) {
 	}
 	
 }
-*/
 
 function updateIndicatorBloc(server) {
     let blocId = 'minecraft:green_wool';
@@ -212,7 +211,7 @@ function updateIndicatorBloc(server) {
 }
 
 function updateSpawnZeroBloc(server) {
-/*
+
 	if (count <= reviveCost){
 		server.runCommandSilent(`execute in ${spawnZero_dimension} run fill -3347 35 -114 -3346 35 -115 kubejs:bedrock_white`);
 		server.runCommandSilent(`execute in ${spawnZero_dimension} run fill -3344 36 -114 -3344 41 -115 minecraft:polished_blackstone_bricks`);		
@@ -226,7 +225,7 @@ function updateSpawnZeroBloc(server) {
 	server.runCommandSilent(`execute in ${spawnZero_dimension} kill entity @e[x=-3344,y=40,z=-114,type=immersive_paintings:graffiti,distance=..3]`);		
 	server.runCommandSilent(`execute in ${spawnZero_dimension} summon immersive_paintings:graffiti -3344.03 39.00 -115.00 {Motion: [0.0d, 0.0d, 0.0d], Frame: "immersive_paintings:none", Facing: 1b, Invulnerable: 1b, Material: "immersive_paintings:none", Air: 300s, OnGround: 0b, "coffins:recovery_compass": {}, PortalCooldown: 0, Rotation: 0, FallDistance: 0.0f, Motive: "immersive_paintings:jimauve/fleche", Fire: -1s, TileY: 38, TileX: -3345, TileZ: -115, BalmData: {}}
 	`);		
-*/
+
 
 }
 
@@ -263,7 +262,7 @@ ServerEvents.customCommand('countLower', event => {
 	}
 	
 	if (event.player) {
-		event.player.tell('Command allowed only from CommandBlock');
+		event.player.tell('Command allowed only from CommandBloc');
 	} else {
 		if (count > 0 ) {
 			count = count - lowerStep;
@@ -285,7 +284,7 @@ ServerEvents.customCommand('countHigher', event => {
 	}
 	
 	if (event.player) {
-		event.player.tell('Command allowed only from CommandBlock');
+		event.player.tell('Command allowed only from CommandBloc');
 	} else {
 		count = count + higherStep
 		
