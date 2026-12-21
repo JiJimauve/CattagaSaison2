@@ -30,27 +30,7 @@ jobs:
     steps:
       - name: Check Release Tag ☑️
         id: check
-        # language=bash
-        run: |
-          : Check Release Tag ☑️
-          if [[ "${RUNNER_DEBUG}" ]]; then set -x; fi
-          shopt -s extglob
-          case "${GITHUB_REF_NAME}" in
-            +([0-9]).+([0-9]).+([0-9]) )
-              echo 'validTag=true' >> $GITHUB_OUTPUT
-              echo 'prerelease=false' >> $GITHUB_OUTPUT
-              echo "version=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
-              ;;
-            +([0-9]).+([0-9]).+([0-9])-@(beta|rc)*([0-9]) )
-              echo 'validTag=true' >> $GITHUB_OUTPUT
-              echo 'prerelease=true' >> $GITHUB_OUTPUT
-              echo "version=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
-              ;;
-            *)
-              echo 'validTag=false' >> $GITHUB_OUTPUT 
-              echo 'version=${GITHUB_SHA}' >> $GITHUB_OUTPUT 
-              ;;
-          esac
+        uses: ./.github/actions/check-release-tag
 
       - uses: actions/checkout@v7
         with:
@@ -90,7 +70,7 @@ jobs:
       - name: "📡 Upload Modpack"
         uses: actions/upload-artifact@v7
         with:
-          name: Cattaga-S2-modrinth
+          name: Cattaga-S2-modrinth-${{ matrix.mod_type }}
           path: ${{ github.workspace }}/packwiz/modpack/*.mrpack
 
   create-release:
@@ -104,31 +84,18 @@ jobs:
     steps:
       - name: Check Release Tag ☑️
         id: check
-        # language=bash
-        run: |
-          : Check Release Tag ☑️
-          if [[ "${RUNNER_DEBUG}" ]]; then set -x; fi
-          shopt -s extglob
+        uses: ./.github/actions/check-release-tag
 
-          case "${GITHUB_REF_NAME}" in
-            +([0-9]).+([0-9]).+([0-9]) )
-              echo 'validTag=true' >> $GITHUB_OUTPUT
-              echo 'prerelease=false' >> $GITHUB_OUTPUT
-              echo "version=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
-              ;;
-            +([0-9]).+([0-9]).+([0-9])-@(beta|rc)*([0-9]) )
-              echo 'validTag=true' >> $GITHUB_OUTPUT
-              echo 'prerelease=true' >> $GITHUB_OUTPUT
-              echo "version=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
-              ;;
-            *) echo 'validTag=false' >> $GITHUB_OUTPUT ;;
-          esac
-
-      - name: Download Build Artifacts 📥
+      - name: 📥 Download Build Artifacts (server)
         uses: actions/download-artifact@v4
         if: fromJSON(steps.check.outputs.validTag)
         with:
-          name: Cattaga-S2-modrinth
+          name: Cattaga-S2-modrinth-server
+      - name: 📥 Download Build Artifacts (client)
+        uses: actions/download-artifact@v4
+        if: fromJSON(steps.check.outputs.validTag)
+        with:
+          name: Cattaga-S2-modrinth-client
 
       - name: Create Release 🛫
         if: fromJSON(steps.check.outputs.validTag)
