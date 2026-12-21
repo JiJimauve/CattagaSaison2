@@ -18,13 +18,40 @@ jobs:
       contents: read
 
   package-modpack:
-    name: Package Modpack 📦
     runs-on: ubuntu-26.04
     needs: build-project
+    name: 📦
+    strategy:
+      matrix:
+        mod_type: [ client, server ]
     defaults:
       run:
         shell: bash
     steps:
+      - name: Check Release Tag ☑️
+        id: check
+        # language=bash
+        run: |
+          : Check Release Tag ☑️
+          if [[ "${RUNNER_DEBUG}" ]]; then set -x; fi
+          shopt -s extglob
+          case "${GITHUB_REF_NAME}" in
+            +([0-9]).+([0-9]).+([0-9]) )
+              echo 'validTag=true' >> $GITHUB_OUTPUT
+              echo 'prerelease=false' >> $GITHUB_OUTPUT
+              echo "version=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
+              ;;
+            +([0-9]).+([0-9]).+([0-9])-@(beta|rc)*([0-9]) )
+              echo 'validTag=true' >> $GITHUB_OUTPUT
+              echo 'prerelease=true' >> $GITHUB_OUTPUT
+              echo "version=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
+              ;;
+            *)
+              echo 'validTag=false' >> $GITHUB_OUTPUT 
+              echo 'version=${GITHUB_SHA}' >> $GITHUB_OUTPUT 
+              ;;
+          esac
+
       - uses: actions/checkout@v7
         with:
           submodules: recursive
@@ -36,18 +63,29 @@ jobs:
 
       - name: "Install custom mods in modpack"
         id: install-mods
+        # language=bash
         run: |
           cd phone-artifacts
           ls -la
           cd ..
           cp phone-artifacts/minedevice-fabric-1.1.3-pre.jar packwiz/modpack/mods
           cp corruption-artifacts/corruption-1.0.0.jar packwiz/modpack/mods
+          .github/scripts/pack_kubejs.sh ${{ matrix.mod_type }}
+
+      - name: "✏️ Set version of pack"
+        id: set-package-version
+        # language=bash
+        run: |
+          cd packwiz/modpack
+          cat pack.toml | sed -E 's/version = "[a-zA-Z0-9.]+"/version = "${{ steps.check.outputs.version }}"/g' > pack_updated.toml
+          rm pack.toml && mv pack_updated.toml pack.toml
 
       - name: "📦 Build with packwiz"
         id: package
+        # language=bash
         run: |
           cd packwiz/modpack
-          ../packwiz modrinth export
+          ../packwiz modrinth export -o CattagaS2-${{ steps.check.outputs.version }}-${{ matrix.mod_type }}.mrpack
 
       - name: "📡 Upload Modpack"
         uses: actions/upload-artifact@v7
@@ -66,6 +104,7 @@ jobs:
     steps:
       - name: Check Release Tag ☑️
         id: check
+        # language=bash
         run: |
           : Check Release Tag ☑️
           if [[ "${RUNNER_DEBUG}" ]]; then set -x; fi
