@@ -31,6 +31,6 @@ runs:
             ;;
           *)
             echo 'validTag=false' >> $GITHUB_OUTPUT 
-            echo 'version=${GITHUB_SHA}' >> $GITHUB_OUTPUT 
+            echo "version=${GITHUB_SHA}" >> $GITHUB_OUTPUT 
             ;;
         esac
