@@ -37,7 +37,7 @@ jobs:
         id: check
         uses: ./.github/actions/check-release-tag
 
-      - name: Download Build Artifacts 📥
+      - name: ⤵️ Download Build Artifacts
         uses: actions/download-artifact@v8
         id: download
 
@@ -72,7 +72,7 @@ jobs:
           path: ${{ github.workspace }}/packwiz/modpack/*.mrpack
 
   create-release:
-    name: Create Release 🛫
+    name: 🛫 Create Release
     if: github.ref_type == 'tag'
     runs-on: ubuntu-26.04
     needs: package-modpack
@@ -86,12 +86,12 @@ jobs:
         id: check
         uses: ./.github/actions/check-release-tag
 
-      - name: 📥 Download Build Artifacts (server)
+      - name: ⤵️ Download Build Artifacts (server)
         uses: actions/download-artifact@v4
         if: fromJSON(steps.check.outputs.validTag)
         with:
           name: Cattaga-S2-modrinth-server
-      - name: 📥 Download Build Artifacts (client)
+      - name: ⤵️ Download Build Artifacts (client)
         uses: actions/download-artifact@v4
         if: fromJSON(steps.check.outputs.validTag)
         with:
@@ -108,3 +108,11 @@ jobs:
           name: Cattaga-s2-${{ steps.check.outputs.version }}
           files: |
             ${{ github.workspace }}/*.mrpack
+
+  deploy-release:
+    name: 🚀 Deploy Release
+    needs: create-release
+    uses: ./.github/workflows/deploy-server.yml
+    secrets: inherit
+    permissions:
+      contents: read
