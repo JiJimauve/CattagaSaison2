@@ -1,13 +1,13 @@
 name: Check Release Tag ☑️
 outputs:
   validTag:
-    value: ${{ steps.checks.outputs.validTag }}
+    value: ${{ steps.check.outputs.validTag }}
     description: True if tag is accepted as a valid tag for releases (i.e. "x.y.z")
   prerelease:
-    value: ${{ steps.checks.outputs.prerelease }}
+    value: ${{ steps.check.outputs.prerelease }}
     description: True if prerelease (i.e. "x.y.z-something")
   version:
-    value: ${{ steps.checks.outputs.version }}
+    value: ${{ steps.check.outputs.version }}
     description: Version string
 runs:
   using: composite

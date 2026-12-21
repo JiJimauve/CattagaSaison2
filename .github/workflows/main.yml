@@ -45,9 +45,6 @@ jobs:
         id: install-mods
         # language=bash
         run: |
-          cd phone-artifacts
-          ls -la
-          cd ..
           cp phone-artifacts/minedevice-fabric-1.1.3-pre.jar packwiz/modpack/mods
           cp corruption-artifacts/corruption-1.0.0.jar packwiz/modpack/mods
           .github/scripts/pack_kubejs.sh ${{ matrix.mod_type }}
