@@ -73,7 +73,7 @@ jobs:
           .github/scripts/pack_kubejs.sh ${{ matrix.mod_type }}
 
       - name: "✏️ Set version of pack"
-        id: set-package-version
+        id: set-modpack-version
         # language=bash
         run: |
           cd packwiz/modpack
