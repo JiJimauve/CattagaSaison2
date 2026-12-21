@@ -59,6 +59,7 @@ jobs:
           cd packwiz/modpack
           cat pack.toml | sed -E 's/version = "[a-zA-Z0-9.]+"/version = "${{ steps.check.outputs.version }}"/g' > pack_updated.toml
           rm pack.toml && mv pack_updated.toml pack.toml
+          cat pack.toml
 
       - name: "📦 Build with packwiz"
         id: package
