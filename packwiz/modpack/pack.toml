@@ -1,11 +1,11 @@
 name = "CattagaS2"
-version = "2.0.3"
+version = "0.0.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "4df385c5302257b53cac163e58b011fca00970f993d9536b2e96be238b534676"
+hash = "0b01e292b8846e7ad59ab84d6fb2fe68ddde2870dfd8a5b42eb50582a341609d"
 
 [versions]
 fabric = "0.19.5"

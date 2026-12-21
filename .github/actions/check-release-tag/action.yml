@@ -1,0 +1,36 @@
+name: Check Release Tag ☑️
+outputs:
+  validTag:
+    value: ${{ steps.check.outputs.validTag }}
+    description: True if tag is accepted as a valid tag for releases (i.e. "x.y.z")
+  prerelease:
+    value: ${{ steps.check.outputs.prerelease }}
+    description: True if prerelease (i.e. "x.y.z-something")
+  version:
+    value: ${{ steps.check.outputs.version }}
+    description: Version string
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      # language=bash
+      run: |
+        if [[ "${RUNNER_DEBUG}" ]]; then set -x; fi
+        shopt -s extglob
+        case "${GITHUB_REF_NAME}" in
+          +([0-9]).+([0-9]).+([0-9]) )
+            echo 'validTag=true' >> $GITHUB_OUTPUT
+            echo 'prerelease=false' >> $GITHUB_OUTPUT
+            echo "version=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
+            ;;
+          +([0-9]).+([0-9]).+([0-9])-@(beta|rc)*([0-9]) )
+            echo 'validTag=true' >> $GITHUB_OUTPUT
+            echo 'prerelease=true' >> $GITHUB_OUTPUT
+            echo "version=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
+            ;;
+          *)
+            echo 'validTag=false' >> $GITHUB_OUTPUT 
+            echo "version=${GITHUB_SHA}" >> $GITHUB_OUTPUT 
+            ;;
+        esac

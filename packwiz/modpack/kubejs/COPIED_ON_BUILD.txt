@@ -1,0 +1,3 @@
+The content of this directory is copied from server-volume/kubejs on build
+
+See .github/scripts/pack_kubejs.sh
