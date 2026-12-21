@@ -28,14 +28,14 @@ jobs:
       run:
         shell: bash
     steps:
-      - name: Check Release Tag ☑️
-        id: check
-        uses: ./.github/actions/check-release-tag
-
       - uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 0
+
+      - name: Check Release Tag ☑️
+        id: check
+        uses: ./.github/actions/check-release-tag
 
       - name: Download Build Artifacts 📥
         uses: actions/download-artifact@v8
@@ -82,6 +82,8 @@ jobs:
       run:
         shell: bash
     steps:
+      - uses: actions/checkout@v7
+
       - name: Check Release Tag ☑️
         id: check
         uses: ./.github/actions/check-release-tag
