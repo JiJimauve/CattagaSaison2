@@ -9,4 +9,4 @@ Le modpack est automatiquement construit à chaque push sur le repository. Voir 
 - *(WIP)* Déploiement sur le serveur
 
 ## Création d'un modpack
-Voir [HOWTO-BUILD-MODPACK](./HOWTO-BUILD-MODPACK.md)
+Voir [HOWTO-PACKAGE](./HOWTO-PACKAGE.md)
