@@ -9,7 +9,7 @@ Nous avons actuellement deux mods java natifs :
   Emplacement : `./added-mods/homemade/corruption-1.20.1`  
   Maintenu par @JiJimauve
 
-Les mods java sont automatiquement compilés et intégrés via le CI, voir [CI-BUILD](./CI-BUILD).  
+Les mods java sont automatiquement compilés et intégrés via le CI, voir [CI-BUILD](./CI-BUILD.md).  
 Si vous souhaitez créer un autre mod Java, il faudra modifier la configuration du CI pour l'intégrer au modpack.
 
 ## KubeJS

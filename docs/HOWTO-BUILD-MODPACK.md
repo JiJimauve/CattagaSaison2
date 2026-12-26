@@ -32,4 +32,4 @@ Le modpack est créé mais n'est pas encore déployé sur le serveur.
 Un modpack peut ne pas arriver à se connecter si le serveur n'a pas été mis à jour.  
 Une partie solo devrait cependant fonctionner.
 
-Voir [HOWTO-DEPLOY](./HOWTO-DEPLOY) pour le déploiement.
+Voir [HOWTO-DEPLOY](./HOWTO-DEPLOY.md) pour le déploiement.
