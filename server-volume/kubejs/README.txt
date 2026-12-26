@@ -1,7 +1,3 @@
-# KubeJS
-
-### This Folder is used in Cattaga S2 !
-
 Find out more info on the website: https://kubejs.com/
 
 Directory information:
@@ -17,4 +13,3 @@ config - KubeJS config storage. This is also the only directory that scripts can
 exported - Data dumps like texture atlases end up here
 
 You can find type-specific logs in logs/kubejs/ directory
-
