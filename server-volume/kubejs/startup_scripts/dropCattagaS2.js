@@ -451,8 +451,25 @@ StartupEvents.registry('block', event => {
   ; 
   
   
-
-  
+ 
   
 })
 
+
+
+// LIQUID
+
+
+const $SoundEvents = Java.loadClass('net.minecraft.sounds.SoundEvents')
+const $ParticleTypes = Java.loadClass('net.minecraft.core.particles.ParticleTypes')
+
+StartupEvents.registry('fluid', event => {
+	event.create('drop_fluid')
+		.thinTexture(0x4D316E)
+		.bucketColor(0x4D316E)
+		.displayName('Drop Fluid')
+		.temperature(5000)
+		.density(5)
+		.luminosity(11)
+		.viscosity(6000)
+});
