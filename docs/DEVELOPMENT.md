@@ -3,13 +3,13 @@
 ## Mods Java natif
 Nous avons actuellement deux mods java natifs : 
 - Minedevice (smartphone)   
-  Emplacement: `./MC-Device`  
+  Emplacement : `./MC-Device`  
   Maintenu par @xurei
 - Corruption  
-  Emplacement: `./added-mods/homemade/corruption-1.20.1`  
+  Emplacement : `./added-mods/homemade/corruption-1.20.1`  
   Maintenu par @JiJimauve
 
-Les mods java sont automatiquement compilés et intégrés via le CI, voir [CI-BUILD.md](./CI-BUILD.md).  
+Les mods java sont automatiquement compilés et intégrés via le CI, voir [CI-BUILD](./CI-BUILD).  
 Si vous souhaitez créer un autre mod Java, il faudra modifier la configuration du CI pour l'intégrer au modpack.
 
 ## KubeJS
