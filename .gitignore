@@ -5,6 +5,8 @@
 server-volume/world/
 server-volume/world*/
 
+packwiz/modpack/kubejs/
+
 # Modpacks
 *.mrpack
 

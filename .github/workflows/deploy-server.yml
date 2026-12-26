@@ -1,0 +1,35 @@
+name: Deploy server modpack
+on:
+  workflow_call:
+
+jobs:
+  deploy-release:
+    if: github.ref == 'refs/heads/production'
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check Release Tag ☑️
+        id: check
+        uses: ./.github/actions/check-release-tag
+
+      - name: ⤵️ Download Build Artifacts (server)
+        uses: actions/download-artifact@v4
+        if: fromJSON(steps.check.outputs.validTag)
+        with:
+          name: Cattaga-S2-modrinth-server
+
+      - name: 📤 Extract server modpack and sync with server
+        shell: bash
+        # language=bash
+        run: |
+          : Install mrpack
+          curl -OL https://github.com/nothub/mrpack-install/releases/download/v0.20.0-beta/mrpack-install_0.20.0-beta_linux_amd64.deb && dpkg -i mrpack-install_0.20.0-beta_linux_amd64.deb && rm mrpack-install_0.20.0-beta_linux_amd64.deb
+          : Run script
+          MC_SERVER_DIR=$(mktemp)
+          cp *.mrpack
+          mrpack-install *.mrpack --server-dir $MC_SERVER_DIR
+          rm -rf $MC_SERVER_DIR
+          ./sync_server_dir.sh $MC_SERVER_DIR/kubejs kubejs  
+          ./sync_server_dir.sh $MC_SERVER_DIR/mods mods  
+          
