@@ -10,8 +10,10 @@ jobs:
         mod_name: [ corruption, phone ]
         include:
           - mod_name: corruption
+            mod_path: added-mods/homemade/corruption-1.20.1
             mod_build_path: added-mods/homemade/corruption-1.20.1/build/libs/
           - mod_name: phone
+            mod_path: MC-Device
             mod_build_path: MC-Device/fabric/build/libs/
     runs-on: ubuntu-26.04
     defaults:
@@ -37,7 +39,7 @@ jobs:
       - name: "🛠 Build mod"
         id: build-mod
         run: |
-          .github/scripts/build_${{ matrix.mod_name }}.sh
+          .github/scripts/build_java_mod.sh ${{ matrix.mod_path }}
 
       - name: "📡 Upload Build artifacts"
         uses: actions/upload-artifact@v7
