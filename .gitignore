@@ -13,6 +13,9 @@ packwiz/modpack/kubejs/
 # Records locaux
 *.mp4
 
+# Dossier perso
+/lab
+
 world/
 world*/
 .*/
