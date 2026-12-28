@@ -12,9 +12,15 @@ jobs:
           - mod_name: corruption
             mod_path: added-mods/homemade/corruption-1.20.1
             mod_build_path: added-mods/homemade/corruption-1.20.1/build/libs/
+            jdk_version: 25
           - mod_name: phone
             mod_path: MC-Device
             mod_build_path: MC-Device/fabric/build/libs/
+            jdk_version: 25
+          - mod_name: ipss
+            mod_path: added-mods/ipss
+            mod_build_path: added-mods/ipss/build/libs/
+            jdk_version: 17
     runs-on: ubuntu-26.04
     defaults:
       run:
@@ -28,7 +34,7 @@ jobs:
       - name: setup jdk
         uses: actions/setup-java@v5
         with:
-          java-version: '25'
+          java-version: '${{ matrix.jdk_version }}'
           distribution: 'microsoft'
 
       - name: setup gradle

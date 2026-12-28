@@ -1,0 +1,3 @@
+[submodule "added-mods/ipss"]
+	path = added-mods/ipss
+	url = https://github.com/xurei/ipss

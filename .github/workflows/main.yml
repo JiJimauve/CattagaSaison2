@@ -45,8 +45,7 @@ jobs:
         id: install-mods
         # language=bash
         run: |
-          cp phone-artifacts/minedevice-fabric-1.1.3-pre.jar packwiz/modpack/mods
-          cp corruption-artifacts/corruption-1.0.0.jar packwiz/modpack/mods
+          cp *.jar packwiz/modpack/mods
           .github/scripts/pack_kubejs.sh ${{ matrix.mod_type }}
 
       - name: "✏️ Set version of pack"
