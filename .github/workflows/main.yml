@@ -40,12 +40,14 @@ jobs:
       - name: ⤵️ Download Build Artifacts
         uses: actions/download-artifact@v8
         id: download
+        with:
+          path: "custom-mods"
 
       - name: "Install custom mods in modpack"
         id: install-mods
         # language=bash
         run: |
-          cp *.jar packwiz/modpack/mods
+          cp custom-mods/*.jar packwiz/modpack/mods
           .github/scripts/pack_kubejs.sh ${{ matrix.mod_type }}
 
       - name: "✏️ Set version of pack"
